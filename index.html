@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16224c">
+<title>Баскет IQ · Зима 26–27</title>
+<link rel="icon" href="pop.svg">
+<link rel="preload" href="pop.svg" as="image">
+<link rel="preload" href="cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="game-157bd0764ea3.js">
+<link rel="modulepreload" href="three.module.min.js">
+<link rel="modulepreload" href="three.core.min.js">
+<link rel="stylesheet" href="court-2a51e9b84b35.css">
+</head>
+<body class="lesson">
+<div id="loading" role="status" aria-live="polite">
+ <svg class="splashCourt" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g transform="rotate(-13 200 400)" fill="none" stroke="currentColor" stroke-width="3">
+   <path d="M-80 400H480M-90 45H490M-90 755H490"/>
+   <circle cx="200" cy="400" r="143"/>
+   <path d="M84 45V74a116 116 0 0 0 232 0V45M157 45v94h86V45M84 755v-29a116 116 0 0 1 232 0v29M157 755v-94h86v94"/>
+   <circle cx="200" cy="139" r="43"/><circle cx="200" cy="661" r="43"/>
+  </g>
+ </svg>
+ <div class="splashBrand">
+  <img src="pop.svg" alt="" width="210" height="210" fetchpriority="high">
+  <b>Баскет <em>IQ</em></b>
+  <div class="splashSeason"><i data-icon="snow"></i>Зима 26–27</div>
+ </div>
+ <div class="splashStatus"><span>Готуємо майданчик</span><div class="splashDots" aria-hidden="true"><i></i><i></i><i></i></div></div>
+ <button id="retry" type="button" hidden>Спробувати ще</button>
+</div>
+<header>
+ <button id="miniProgress" aria-label="Відкрити мініігри" hidden><svg viewBox="0 0 36 36" aria-hidden="true"><use href="#miniCup"/></svg><span><b id="miniName"></b><small id="miniGoal"></small></span></button>
+ <div class="brand"><img src="pop.svg" alt=""><b>Баскет <em>IQ</em></b></div>
+ <div class="season"><i data-icon="snow"></i>Зима 26–27</div>
+ <div class="actions">
+ <button id="mySeason" title="Мій сезон" aria-label="Мій сезон"><svg aria-hidden="true" viewBox="0 0 32 36"><path d="m16 2 14 6v17L16 34 2 25V8Z" fill="#ffe053" stroke="#ffaf26" stroke-width="2"/><path d="m16 7 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#203264"/></svg><span>Рівень </span><b id="level">1</b></button>
+ <button id="mode" aria-label="Вільна гра"><i data-icon="top"></i><span>Вільна гра</span></button>
+ <button id="motion" hidden title="Зупинити гру" aria-label="Зупинити гру" data-icon="pause"></button>
+ <button id="sound" aria-label="Увімкнути звук" title="Увімкнути звук" data-icon="mute"></button>
+ <button id="help" aria-label="Як грати?" title="Як грати?" data-icon="help"></button>
+ </div>
+</header>
+<div id="playArea">
+ <div id="chapter">
+  <div class="lessonTitle"><small id="chapterType"></small><h1><button id="pickDrill" aria-label="Вибрати вправу" title="Вибрати вправу"><i data-icon="list"></i><span></span></button></h1><div id="runInfo" hidden></div></div>
+  <div class="progress">
+   <div id="stars" role="img" aria-label="Зібрано 0 з 3 зірок"></div>
+   <div class="score" role="status"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M7 5H2q0 7 7 7M17 5h5q0 7-7 7M12 13v7M7 21h10"/><path fill="currentColor" d="M6 2h12q0 13-6 13T6 2"/></svg><span id="points">0</span></div>
+  </div>
+ </div>
+ <main id="stage">
+ <canvas id="game" aria-label="Майданчик 5 на 5. Потягни вниз, щоб опустити камеру, або вбік, щоб озирнутися." tabindex="0"></canvas>
+ <svg id="lines" aria-hidden="true"><path id="route"/><circle id="finish" r="6"/><path id="runPath"/><path id="lane"/><path id="solution"/></svg>
+ <div id="labels"></div>
+ <div id="scan" hidden><i data-icon="hand"></i>Проведи вбік, щоб озирнутися</div>
+ <svg id="ballMark" viewBox="0 0 64 64" aria-hidden="true" hidden>
+  <defs><radialGradient id="leather" cx=".32" cy=".24" r=".8"><stop stop-color="#ffba48"/><stop offset=".62" stop-color="#ff7212"/><stop offset="1" stop-color="#df3508"/></radialGradient></defs>
+  <circle cx="32" cy="32" r="31" fill="#fff"/>
+  <g stroke="#291b31" stroke-width="3.5" fill="none" transform="rotate(-28 32 32)">
+   <circle cx="32" cy="32" r="24.8" fill="url(#leather)"/>
+   <path d="M7 32h50M32 7v50M17 12Q38 32 17 52M47 12Q26 32 47 52"/>
+  </g>
+ </svg>
+ <button id="openMinis" aria-haspopup="dialog">
+  <svg viewBox="0 0 36 36" aria-hidden="true"><g id="miniCup" stroke="#172457" stroke-width="2.1" fill="#ffb734" stroke-linejoin="round">
+   <path d="M11 7H2q0 13 12 13M25 7h9q0 13-12 13M16 21v7l-6 2v3h16v-3l-6-2v-7"/>
+   <path d="M8 4h20q0 19-10 19T8 4" fill="#ffe34b"/><path d="m18 7 2 4 4 .5-3 3 .6 4L18 16l-3.6 2.5.6-4-3-3 4-.5Z" stroke="none" fill="#9e540e"/>
+  </g></svg>Ігри · 5×5
+ </button>
+ <button id="laneHint" hidden aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9ZM10 21h4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>Підказка</span></button>
+ <div id="shotScore" role="status" hidden>
+  <svg aria-hidden="true" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="#ff9135"/><path d="M3 7l20 12M19 3 7 23M2 15Q12 16 11 2M24 11Q14 10 15 24" fill="none" stroke="#152451" stroke-width="1.8"/></svg>
+  <b id="shotPoints"></b><span id="shotCount"></span>
+ </div>
+ <div id="spotHint" hidden aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m7 16 6 6L25 10" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+ <svg id="aimShot" aria-hidden="true" hidden>
+  <path id="shotArc"/><g id="shotRing"><circle r="17" stroke="#16214b" stroke-width="10"/><circle r="17" stroke="white" stroke-width="8"/><circle r="17" stroke="currentColor" stroke-width="5.5"/></g>
+ </svg>
+ <svg id="readPass" aria-hidden="true">
+  <path id="driveLane" hidden stroke="#ffad24" stroke-dasharray="6 9" stroke-width="6" stroke-linecap="round"/>
+  <g id="threat" hidden stroke="white" stroke-width="8">
+   <path id="threatLine" stroke-linecap="round"/>
+   <use href="#threatLine" stroke="#cc193c" stroke-width="4" stroke-dasharray="5 9"/>
+   <path id="threatTip" d="M-6 -8 7 0-6 8Z" fill="#cc193c" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+  <g id="intercept" hidden>
+   <circle r="19" fill="none" stroke="white" stroke-width="7"/>
+   <circle r="19" fill="none" stroke="#cf223d" stroke-width="4" stroke-dasharray="21 9"/>
+  </g>
+ </svg>
+ <svg id="movePath" hidden aria-hidden="true">
+  <path id="moveLine"/>
+  <g id="movePin"><circle r="18" fill="#fff" stroke="#16214b" stroke-width="2.5"/><circle r="13" fill="#ffe050" stroke="#16214b" stroke-width="2"/><circle r="5" fill="#16214b"/></g>
+ </svg>
+ <div id="turnAround" hidden>Щоб побачити мітку, озирнись або натисни «Згори».</div>
+ <div id="targets" hidden></div>
+ <div id="tip"><i data-icon="hand"></i><span>Потягни вниз, щоб опустити камеру</span></div>
+ <div class="feedbackGroup">
+ <button id="moment" type="button" aria-live="polite" aria-atomic="true" title="Торкнись, щоб закрити" hidden><small></small><b></b></button>
+ <button id="unlock" hidden aria-live="polite"></button>
+ </div>
+</main>
+ <aside id="coach">
+  <div class="sky"><img src="pop.svg" alt=""><span>✦</span><span>✦</span></div>
+  <div class="words" aria-live="polite" aria-atomic="true"><h2 id="cue"></h2><p id="reason"></p></div>
+  <div id="answers" aria-label="Вибери місце"></div>
+  <div id="after" hidden><button id="again" aria-label="Повторити епізод" title="Повторити епізод" data-icon="reset"></button><button id="example" aria-label="Показати правильний рух" hidden><i data-icon="play"></i>Приклад</button><button id="next">Далі</button></div>
+ </aside>
+</div>
+<section id="freeControls" aria-label="Вільна гра">
+ <img src="pop.svg" alt="">
+ <div class="moveText" aria-live="polite"><div><b id="moveTitle">Вільна гра</b><span id="turnNo"></span></div><p id="moveHint"></p></div>
+ <div id="teammates" role="group" aria-label="Кому передати м’яч?" hidden></div>
+ <button id="resetMoves" title="Почати спочатку" aria-label="Почати спочатку"><i data-icon="reset"></i><span>Спочатку</span></button>
+ <div class="moveActions">
+  <button id="undoMove"><i data-icon="undo"></i><span>Назад</span></button>
+  <button id="goMove">Побігти!</button>
+ </div>
+</section>
+<footer>
+ <button id="who" aria-label="Вибрати або змінити гравця" title="Мій гравець"><span class="face"><img id="avatar" src="face0.svg" alt=""></span><span class="name"><small>Твій гравець</small><strong id="identity">Сині · №7</strong></span><i data-icon="edit"></i></button>
+ <div id="views" role="group" aria-label="Камера">
+  <button data-v="0" aria-pressed="false"><i data-icon="top"></i>Згори</button>
+  <button data-v="1"><i data-icon="angle"></i>Під кутом</button>
+  <button data-v="2"><i data-icon="eye"></i>Очима гравця</button>
+ </div>
+ <div class="options"><div class="zoom"><button id="minus" aria-label="Віддалити" data-icon="minus"></button><button id="plus" aria-label="Наблизити" data-icon="plus"></button></div><button data-icon="reset" id="reset" title="Скинути камеру" aria-label="Скинути камеру"></button></div>
+</footer>
+<dialog id="modal"><button data-icon="close" aria-label="Закрити" id="close"></button><div id="panel"></div></dialog>
+<script>
+const icons={
+lock:'M6 10h12q2 0 2 2v8H4v-8q0-2 2-2ZM7 10V7a5 5 0 0 1 10 0v3M12 14v2',
+undo:'M9 4 3 10l6 6M3 10h11a6 6 0 0 1 6 6v4',
+list:'M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1',
+snow:'M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M3 11l4-2-1-4M18 19l-1-4 4-2M3 13l4 2-1 4M18 5l-1 4 4 2',
+pause:'M7 5h3v14H7zM15 5h3v14h-3z',play:'M7 4l13 8-13 8Z',mute:'M3 9h4l5-4v14l-5-4H3ZM16 10l5 5M16 15l5-5',sound:'M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6M19 6q5 6 0 12',
+help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9.4 9a2.7 2.7 0 1 1 4 2.3Q12 12 12 13.4M12 16.5h.01',
+close:'M6 6l12 12M6 18 18 6',edit:'M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4',
+spin:'M8 6C0 7-2 16 12 16S24 7 16 6M8 12l4 4-4 4',
+top:'M2 5h20v14H2zM12 5v14M2 9h4v6H2M22 9h-4v6h4M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+angle:'M6 6h12l5 12H1zM4 11h16M10 6l-1 3h6l-1-3M8 18l1-4h6l1 4',
+eye:'M1 12Q12 -4 23 12Q12 28 1 12ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+minus:'M5 12h14',plus:'M5 12h14M12 5v14',reset:'M3 11a9 9 0 1 1 3 8M3 4v7h7',
+hand:'M8 13V4a1.6 1.6 0 0 1 3.2 0v6-2a1.6 1.6 0 0 1 3.2 0v3-2a1.6 1.6 0 0 1 3.2 0v3-1a1.6 1.6 0 0 1 3.2 0v4q0 7-7 7-4 0-6-3l-4-6q0-3 2.5-1L8 14Z'};
+function icon(v){return '<svg width="24" height="24" viewBox="0 0 24 24" fill="'+(['pause','play'].includes(v)?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[v]+'"/></svg>'}
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+</script>
+<script>
+document.getElementById('retry').onclick=()=>location.reload();
+function showLoadError(message){
+ const screen=document.getElementById('loading');
+ screen.classList.add('failed');
+ screen.querySelector('span').textContent=message;
+ document.getElementById('retry').hidden=false
+}
+</script>
+<script src="game-157bd0764ea3.js" type="module" onerror="showLoadError('Не вдалося завантажити гру. Перевір з’єднання з інтернетом.')"></script>
+</body></html>
